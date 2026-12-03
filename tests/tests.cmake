@@ -62,8 +62,10 @@ if(BUILD_TESTING)
         test_index_hash
         test_lzip_decoder
         test_memlimit
+        test_raw
         test_stream_buffer_decode
         test_stream_buffer_encode
+        test_stream_encoder_mt
         test_stream_flags
         test_vli
     )
@@ -176,6 +178,18 @@ if(BUILD_TESTING)
         )
 
         set_tests_properties(test_suffix.sh PROPERTIES
+            SKIP_RETURN_CODE 77
+        )
+    endif()
+
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        add_test(NAME test_linux_cgroup.sh
+            COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_linux_cgroup.sh"
+                    "${CMAKE_CURRENT_BINARY_DIR}/xz"
+            WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+        )
+
+        set_tests_properties(test_linux_cgroup.sh PROPERTIES
             SKIP_RETURN_CODE 77
         )
     endif()
